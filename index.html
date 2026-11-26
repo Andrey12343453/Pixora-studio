@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090910">
+<meta name="description" content="PIXORA — цифровая студия. Сайты, оформление игровых серверов и сообществ, баннеры и цифровые продукты.">
+<title>PIXORA — цифровая студия</title>
+<style>
+:root{--bg:#090910;--panel:#131320;--muted:#aaa9bd;--text:#f7f6ff;--purple:#9b7bff;--cyan:#69e4e9;--line:#29283c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#28204c 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#090910e8;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:24px;font-weight:950;letter-spacing:2px}.logo span{color:var(--purple)}
+.navlinks{display:flex;gap:26px;color:#c6c4d6;font-size:14px}.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;background:linear-gradient(110deg,var(--purple),#6c63e8);font-weight:750;color:white;border:0;cursor:pointer;box-shadow:0 8px 30px #8066ff35;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}
+.hero{padding:94px 0 82px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:#c6b8ff;background:#9b7bff17;border:1px solid #9b7bff45;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:750;letter-spacing:.5px}
+h1{font-size:clamp(43px,6vw,74px);line-height:1.06;letter-spacing:-3px;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff 10%,#bca9ff 55%,#68e3e7);color:transparent;background-clip:text}
+.lead{font-size:18px;color:var(--muted);max-width:610px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.visual{min-height:350px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#211b3c,#11111d 65%);padding:24px;position:relative;overflow:hidden;box-shadow:0 30px 90px #0008}
+.visual:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#9274ff55;filter:blur(70px);right:-60px;top:-60px}
+.visual-label{position:relative;color:#c7baff;font-size:12px;letter-spacing:1.5px;font-weight:850}
+.window{position:relative;border:1px solid #ffffff22;border-radius:18px;background:#0b0b14e8;padding:19px;margin-top:37px;transform:rotate(-3deg)}
+.dots{display:flex;gap:6px;margin-bottom:20px}.dots i{width:7px;height:7px;border-radius:50%;background:#827b9e}
+.mocktitle{font-size:29px;font-weight:950;line-height:1.15}.mockbar{height:8px;border-radius:9px;background:#ffffff16;margin-top:13px;width:75%}.mockbar.short{width:48%}
+.mockcards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:23px}.mockcards i{height:62px;border-radius:10px;background:linear-gradient(140deg,#8b70f7aa,#55d9df33);border:1px solid #ffffff1a}
+section{padding:72px 0}.section-top{max-width:680px;margin-bottom:32px}.kicker{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:1.7px}
+h2{font-size:clamp(30px,4vw,43px);line-height:1.17;letter-spacing:-1.2px;margin:10px 0 12px}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#171724,#101019);border:1px solid var(--line);border-radius:18px;padding:23px}
+.icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#9b7bff1d;color:#c6b8ff;font-size:21px;margin-bottom:17px}
+.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.price{font-size:22px;font-weight:900;margin-top:17px}.price small{font-size:12px;color:var(--muted);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border-top:1px solid var(--line);padding-top:18px}.num{color:var(--purple);font-weight:900;font-size:13px}
+.cta{border:1px solid #8e79ef55;border-radius:24px;padding:40px;background:radial-gradient(ellipse at 90% 0%,#6751bd55,transparent 50%),#141320;display:flex;align-items:center;justify-content:space-between;gap:24px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:68px 0 50px}.visual{min-height:300px}.grid,.steps{grid-template-columns:1fr 1fr}.navlinks{display:none}.cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.grid,.steps{grid-template-columns:1fr}h1{letter-spacing:-2px}.visual{min-height:265px}.mocktitle{font-size:24px}section{padding:54px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">PIX<span>O</span>RA</a>
+<div class="navlinks"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#about">О студии</a></div>
+<a class="btn secondary" href="#contact">Связаться</a>
+</nav></div></header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow">✦ Цифровая студия для твоего проекта</div>
+<h1>Твоя идея.<br><span class="gradient">Наш дизайн.</span></h1>
+<p class="lead">Создаём сайты, оформление и цифровые материалы для игровых серверов, сообществ и небольших онлайн-проектов. Помогаем твоему проекту выглядеть профессионально.</p>
+<div class="actions"><a class="btn" href="#contact">Обсудить проект ↗</a><a class="btn secondary" href="#services">Наши услуги</a></div>
+</div>
+<div class="visual" aria-label="Демонстрационный макет сайта">
+<div class="visual-label">PIXORA · ТВОРИМ ВМЕСТЕ</div>
+<div class="window"><div class="dots"><i></i><i></i><i></i></div><div class="mocktitle">СОЗДАЁМ<br><span class="gradient">ВАШ ПРОЕКТ</span><br>ВМЕСТЕ.</div><div class="mockbar"></div><div class="mockbar short"></div><div class="mockcards"><i></i><i></i><i></i></div></div>
+</div>
+</div>
+<section id="services"><div class="wrap">
+<div class="section-top"><div class="kicker">НАШИ УСЛУГИ</div><h2>Всё необходимое для развития проекта</h2><p class="sub">Начинаем с конкретной задачи, заранее согласуем объём работы и стоимость.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">⌘</div><h3>Сайты и страницы</h3><p>Современные сайты-визитки и страницы для игровых серверов, сообществ и проектов. Подходят для телефона и компьютера.</p><div class="price">от 1 500 ₽</div></article>
+<article class="card"><div class="icon">✧</div><h3>Баннеры и графика</h3><p>Рекламные баннеры, обложки, изображения для публикаций и единый стиль оформления.</p><div class="price">от 300 ₽</div></article>
+<article class="card"><div class="icon">◈</div><h3>Оформление Discord</h3><p>Продуманная структура каналов, роли, оформление и удобная система общения.</p><div class="price">от 700 ₽</div></article>
+<article class="card"><div class="icon">⚙</div><h3>Настройка игровых серверов</h3><p>Помощь с настройкой конфигураций, подбором и базовой настройкой плагинов.</p><div class="price">от 1 000 ₽</div></article>
+<article class="card"><div class="icon">▣</div><h3>Готовые шаблоны</h3><p>Цифровые заготовки для оформления и продвижения, которые можно адаптировать под свой проект.</p><div class="price">от 150 ₽</div></article>
+<article class="card"><div class="icon">＋</div><h3>Индивидуальные задачи</h3><p>Есть другая идея? Расскажи о ней — обсудим возможный вариант реализации.</p><div class="price">По договорённости</div></article>
+</div>
+<p class="sub" style="font-size:12px;margin-top:17px">Цены указаны для ориентира. Итоговая стоимость зависит от задачи и согласуется заранее.</p>
+</div></section>
+<section id="process"><div class="wrap">
+<div class="section-top"><div class="kicker">ПОНЯТНЫЙ ПРОЦЕСС</div><h2>От идеи до готового результата</h2></div>
+<div class="steps">
+<div class="step"><div class="num">01 / ЗАДАЧА</div><h3>Расскажи, что нужно</h3><p class="sub">Уточним цель, пожелания и сроки.</p></div>
+<div class="step"><div class="num">02 / СОГЛАСОВАНИЕ</div><h3>Определим условия</h3><p class="sub">Согласуем стоимость, объём и этапы до начала работы.</p></div>
+<div class="step"><div class="num">03 / РЕЗУЛЬТАТ</div><h3>Передадим работу</h3><p class="sub">Покажем готовый результат и внесём заранее согласованные правки.</p></div>
+</div>
+</div></section>
+<section id="about"><div class="wrap">
+<div class="section-top"><div class="kicker">О PIXORA</div><h2>Небольшая студия с вниманием к деталям</h2><p class="sub">PIXORA — развивающийся цифровой проект. Начинаем с игровых сообществ и постепенно расширяем направления. Мы честно показываем свои работы и не публикуем выдуманные отзывы или несуществующие кейсы.</p></div>
+</div></section>
+<section id="contact"><div class="wrap"><div class="cta">
+<div><div class="kicker">ЕСТЬ ИДЕЯ?</div><h2 style="margin-bottom:8px">Давай обсудим твой проект.</h2><p class="sub">Напиши нам — разберём задачу и предложим решение.</p></div>
+<a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+</div><p class="sub" style="font-size:12px;margin-top:13px">Перед публикацией замени ссылку Telegram на свой контакт.</p></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong style="color:white;letter-spacing:1px">PIXORA</strong> · Цифровая студия</div><div>© <span id="year"></span> PIXORA. Все права защищены.</div></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
