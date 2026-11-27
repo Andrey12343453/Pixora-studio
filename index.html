@@ -4,25 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PIXORA — дизайн, сайты и оформление для игровых проектов и небольших сообществ.">
+  <meta name="theme-color" content="#0b0d14">
   <title>PIXORA — цифровая студия</title>
   <style>
-    *{box-sizing:border-box} body{margin:0;font-family:Arial, sans-serif;background:#0b0d14;color:#f5f6fb;line-height:1.6}
-    .wrap{width:min(1060px, calc(100% - 36px));margin:auto}
-    header{padding:25px 0;display:flex;justify-content:space-between;align-items:center}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,sans-serif;background:#0b0d14;color:#f5f6fb;line-height:1.6}
+    .wrap{width:min(1060px,calc(100% - 36px));margin:auto}
+    header{padding:25px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}
     .logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#a78bfa}
     .tag{color:#aeb3c5;font-size:14px}
     .hero{padding:80px 0 65px}
     .pill{display:inline-block;border:1px solid #38334f;border-radius:30px;padding:6px 13px;color:#c4b5fd;font-size:13px}
     h1{font-size:clamp(38px,7vw,68px);line-height:1.06;margin:22px 0}
-    h1 span{color:#a78bfa}.lead{max-width:650px;color:#b9bfd0;font-size:18px}
-    .btn{display:inline-block;margin-top:22px;background:#8b5cf6;color:white;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold}
-    section{padding:45px 0}.section-title{font-size:30px;margin:0 0 22px}
+    h1 span{color:#a78bfa}
+    .lead{max-width:650px;color:#b9bfd0;font-size:18px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;background:#8b5cf6;color:white;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold;transition:transform .2s,background .2s}
+    .btn:hover{background:#9b75fa;transform:translateY(-2px)}
+    section{padding:45px 0}
+    .section-title{font-size:30px;margin:0 0 22px}
+    .section-intro{color:#aeb5c8;margin:-10px 0 24px;max-width:650px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
     .card{background:#141824;border:1px solid #252b3b;border-radius:18px;padding:23px}
-    .card h3{margin:0 0 8px}.card p{color:#aeb5c8;margin:0}
+    .card h3{margin:0 0 8px}
+    .card p{color:#aeb5c8;margin:0}
     .price{color:#c4b5fd;font-weight:bold;margin-top:14px}
     .note{color:#9ba3b8;font-size:13px;margin-top:18px}
+    .portfolio-card{display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;padding:0;min-height:290px}
+    .project-preview{position:relative;min-height:290px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#236b4c 0,transparent 48%),linear-gradient(140deg,#10231d,#09110f)}
+    .project-preview:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8df0c01a 1px,transparent 1px),linear-gradient(90deg,#8df0c01a 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000)}
+    .preview-top,.preview-bottom{position:relative;z-index:1}
+    .preview-brand{font-weight:900;letter-spacing:2px;font-size:14px}
+    .preview-brand span{color:#8df0c0}
+    .preview-label{display:inline-block;margin-top:12px;border:1px solid #8df0c066;border-radius:30px;padding:5px 10px;color:#baf5d4;font-size:10px;letter-spacing:1px}
+    .preview-title{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.02;letter-spacing:-1.5px;max-width:330px}
+    .preview-title span{color:#8df0c0}
+    .preview-bottom{display:flex;justify-content:space-between;align-items:center;color:#b7d7c5;font-size:11px;gap:10px}
+    .preview-orb{position:absolute;width:175px;height:175px;border-radius:50%;right:-18px;top:68px;background:radial-gradient(circle at 35% 28%,#d1ffe5 0 3%,#76e6a8 4% 12%,#2c9b68 34%,#164b37 62%,#0a2019 75%);box-shadow:0 0 70px #42c98a55}
+    .project-info{padding:28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .project-status{display:inline-flex;align-items:center;gap:7px;color:#c4b5fd;background:#8b5cf61a;border:1px solid #8b5cf64d;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:bold}
+    .project-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#a78bfa}
+    .project-info h3{font-size:25px;margin:15px 0 8px}
+    .project-info p{color:#aeb5c8;margin:0}
+    .project-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+    .project-meta span{font-size:11px;color:#c5cada;border:1px solid #30364a;border-radius:7px;padding:5px 8px}
+    .project-info .btn{margin-top:20px}
+    .contact-card{background:linear-gradient(135deg,#19172a,#141824);border-color:#39304f}
     footer{border-top:1px solid #252b3b;padding:25px 0;color:#9ba3b8;font-size:14px}
+    @media(max-width:680px){.hero{padding:58px 0 45px}.portfolio-card{grid-template-columns:1fr}.project-preview{min-height:240px}.project-info{padding:23px}.section-title{font-size:27px}}
   </style>
 </head>
 <body>
@@ -44,6 +73,29 @@
         </div>
         <p class="note">Стоимость ориентировочная. Точная цена зависит от задачи и согласуется до начала работы.</p>
       </section>
+      <section id="portfolio">
+        <h2 class="section-title">Наши работы</h2>
+        <p class="section-intro">Примеры оформления и веб-разработки. Демонстрационные проекты отмечены отдельно.</p>
+        <article class="card portfolio-card">
+          <div class="project-preview" aria-label="Демонстрационный визуальный макет сайта FrostVale">
+            <div class="preview-orb"></div>
+            <div class="preview-top">
+              <div class="preview-brand">FROST<span>VALE</span></div>
+              <span class="preview-label">MINECRAFT SERVER WEBSITE</span>
+            </div>
+            <div class="preview-title">Твой мир.<br><span>Твои правила.</span></div>
+            <div class="preview-bottom"><span>JAVA EDITION</span><span>PIXORA WEB PROJECT</span></div>
+          </div>
+          <div class="project-info">
+            <span class="project-status">Демонстрационный проект</span>
+            <h3>FrostVale</h3>
+            <p>Концепт сайта Minecraft-сервера в тёмном игровом стиле с изумрудными акцентами. Включает описание проекта, преимущества, блок подключения, правила и FAQ.</p>
+            <div class="project-meta"><span>Web Design</span><span>HTML / CSS</span><span>Адаптивная версия</span></div>
+            <a class="btn" href="https://andrey12343453.github.io/FrostVale-demo/" target="_blank" rel="noopener">Посмотреть демо ↗</a>
+          </div>
+        </article>
+        <p class="note">FrostVale — вымышленный демонстрационный проект для портфолио PIXORA, а не действующий игровой сервер.</p>
+      </section>
       <section>
         <h2 class="section-title">Как мы работаем</h2>
         <div class="grid">
@@ -53,7 +105,7 @@
         </div>
       </section>
       <section>
-        <div class="card">
+        <div class="card contact-card">
           <h2 class="section-title">Есть идея для проекта?</h2>
           <p>Напишите нам в Telegram — обсудим вашу задачу.</p>
           <a class="btn" href="https://t.me/Artemkaezx" target="_blank" rel="noopener">Написать @Artemkaezx</a>
