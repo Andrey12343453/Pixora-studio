@@ -49,6 +49,12 @@
     .project-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
     .project-meta span{font-size:11px;color:#c5cada;border:1px solid #30364a;border-radius:7px;padding:5px 8px}
     .project-info .btn{margin-top:20px}
+    .portfolio-card+.portfolio-card{margin-top:16px}
+    .discord-preview{background:radial-gradient(ellipse at 75% 35%,#5b4aa866,transparent 45%),linear-gradient(140deg,#17182b,#10111b)}
+    .discord-preview .preview-orb{background:radial-gradient(circle at 35% 28%,#e0d7ff 0 3%,#b5a2ff 4% 12%,#7967c8 34%,#39315f 62%,#1a1930 75%);box-shadow:0 0 70px #9b83ff55}
+    .discord-preview .preview-label{border-color:#a78bfa66;color:#d5caff}
+    .discord-preview .preview-title span{color:#bba8ff}
+
     .contact-card{background:linear-gradient(135deg,#19172a,#141824);border-color:#39304f}
     footer{border-top:1px solid #252b3b;padding:25px 0;color:#9ba3b8;font-size:14px}
     @media(max-width:680px){.hero{padding:58px 0 45px}.portfolio-card{grid-template-columns:1fr}.project-preview{min-height:240px}.project-info{padding:23px}.section-title{font-size:27px}}
@@ -95,6 +101,25 @@
           </div>
         </article>
         <p class="note">FrostVale — вымышленный демонстрационный проект для портфолио PIXORA, а не действующий игровой сервер.</p>
+        <article class="card portfolio-card">
+          <div class="project-preview discord-preview" aria-label="Демонстрационный визуальный макет сайта Discord-сообщества NEXORA">
+            <div class="preview-orb"></div>
+            <div class="preview-top">
+              <div class="preview-brand">NEXORA</div>
+              <span class="preview-label">DISCORD COMMUNITY</span>
+            </div>
+            <div class="preview-title">Найди своих.<br><span>Создавай вместе.</span></div>
+            <div class="preview-bottom"><span>COMMUNITY · GAMING</span><span>PIXORA WEB PROJECT</span></div>
+          </div>
+          <div class="project-info">
+            <span class="project-status">Демонстрационный проект</span>
+            <h3>NEXORA — Discord Community</h3>
+            <p>Концепт сайта Discord-сообщества с презентацией каналов, ролей, голосовых комнат и событий. Тёмный интерфейс с фиолетовыми и синими акцентами.</p>
+            <div class="project-meta"><span>Community Design</span><span>HTML / CSS</span><span>Адаптивная версия</span></div>
+            <a class="btn" href="https://andrey12343453.github.io/Pixora-studio/Discord-Community-demo/" target="_blank" rel="noopener">Посмотреть демо ↗</a>
+          </div>
+        </article>
+        <p class="note">NEXORA — вымышленное демонстрационное сообщество. Это концепт сайта, а не действующий Discord-сервер.</p>
       </section>
       <section>
         <h2 class="section-title">Как мы работаем</h2>
