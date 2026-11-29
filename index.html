@@ -2,1127 +2,1298 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PIXORA — цифровая студия. Создаём сайты, дизайн и оформление для игровых проектов и онлайн-сообществ.">
-  <meta name="theme-color" content="#090910">
-  <title>PIXORA — Digital Studio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #090910;
-      --panel: #11111d;
-      --panel2: #171725;
-      --purple: #a78bfa;
-      --purple2: #8055f6;
-      --blue: #659cff;
-      --text: #f7f5ff;
-      --muted: #a5a3b8;
-      --border: rgba(178, 153, 255, .15);
-      --gradient: linear-gradient(110deg, #a78bfa, #719cff);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, Arial, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -2;
-      background:
-        radial-gradient(ellipse at 15% 5%, rgba(119, 70, 235, .16), transparent 35%),
-        radial-gradient(ellipse at 85% 35%, rgba(49, 104, 220, .10), transparent 35%),
-        radial-gradient(ellipse at 50% 95%, rgba(119, 70, 235, .10), transparent 40%);
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .wrap {
-      width: min(1160px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    /* HEADER */
-
-    header {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-decoration: none;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    nav a {
-      color: #b7b4c9;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    .header-btn {
-      text-decoration: none;
-      padding: 10px 17px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: #d7caff;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .header-btn:hover {
-      background: rgba(167,139,250,.12);
-      border-color: var(--purple);
-    }
-
-    /* BUTTONS */
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 23px;
-      border-radius: 12px;
-      background: var(--gradient);
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 8px 35px rgba(130, 91, 246, .22);
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(130, 91, 246, .38);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.13);
-      box-shadow: none;
-      color: #e4ddff;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255,255,255,.09);
-      box-shadow: none;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 640px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      padding: 95px 0 105px;
-    }
-
-    .hero-content {
-      max-width: 760px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 14px;
-      border: 1px solid rgba(167,139,250,.25);
-      border-radius: 30px;
-      background: rgba(139,92,246,.08);
-      color: #d1c1ff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .5px;
-    }
-
-    .pill::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #a78bfa;
-      box-shadow: 0 0 12px #a78bfa;
-    }
-
-    h1 {
-      font-size: clamp(44px, 7.5vw, 82px);
-      line-height: 1.04;
-      letter-spacing: -4px;
-      margin: 27px 0;
-      font-weight: 900;
-    }
-
-    h1 span {
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-description {
-      max-width: 620px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 32px;
-    }
-
-    .hero-orb {
-      position: absolute;
-      right: -40px;
-      top: 100px;
-      width: 370px;
-      height: 370px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(141,96,255,.18), rgba(75,90,220,.07) 45%, transparent 70%);
-      filter: blur(8px);
-      animation: float 7s ease-in-out infinite;
-    }
-
-    .hero-orb::after {
-      content: "P";
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 260px;
-      font-weight: 900;
-      color: rgba(167,139,250,.10);
-      text-shadow: 0 0 80px rgba(139,92,246,.25);
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-22px); }
-    }
-
-    /* GENERAL SECTIONS */
-
-    section {
-      padding: 75px 0;
-    }
-
-    .section-label {
-      color: var(--purple);
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(29px, 4vw, 42px);
-      line-height: 1.2;
-      letter-spacing: -1.5px;
-      margin-bottom: 14px;
-    }
-
-    .section-intro {
-      color: var(--muted);
-      max-width: 650px;
-      font-size: 15px;
-      margin-bottom: 32px;
-    }
-
-    /* SERVICES */
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .card {
-      background: linear-gradient(145deg, rgba(25,24,42,.95), rgba(15,15,26,.95));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      transition: transform .25s, border-color .25s, background .25s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(167,139,250,.42);
-      background: linear-gradient(145deg, #201c36, #141421);
-    }
-
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: rgba(139,92,246,.13);
-      border: 1px solid rgba(167,139,250,.18);
-      color: #c4b5fd;
-      font-size: 23px;
-      margin-bottom: 22px;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      margin-bottom: 9px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .price {
-      color: #c4b5fd;
-      font-size: 15px;
-      font-weight: 800;
-      margin-top: 19px;
-    }
-
-    .note {
-      color: #85849a;
-      font-size: 12px;
-      margin-top: 22px;
-    }
-
-    /* PORTFOLIO */
-
-    .portfolio-card {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      overflow: hidden;
-      padding: 0;
-      min-height: 320px;
-      margin-bottom: 20px;
-    }
-
-    .project-preview {
-      position: relative;
-      min-height: 320px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 75% 40%, #236b4c 0, transparent 48%),
-        linear-gradient(140deg,#10231d,#09110f);
-    }
-
-    .project-preview::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(#8df0c01a 1px, transparent 1px),
-        linear-gradient(90deg,#8df0c01a 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(90deg, transparent, #000);
-    }
-
-    .preview-top, .preview-bottom {
-      position: relative;
-      z-index: 1;
-    }
-
-    .preview-brand {
-      font-weight: 900;
-      letter-spacing: 2px;
-      font-size: 16px;
-    }
-
-    .preview-brand span {
-      color: #8df0c0;
-    }
-
-    .preview-label {
-      display: inline-block;
-      margin-top: 13px;
-      border: 1px solid #8df0c066;
-      border-radius: 30px;
-      padding: 6px 11px;
-      color: #baf5d4;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .preview-title {
-      position: relative;
-      z-index: 1;
-      font-size: clamp(30px, 5vw, 49px);
-      font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -2px;
-      max-width: 330px;
-    }
-
-    .preview-title span {
-      color: #8df0c0;
-    }
-
-    .preview-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #b7d7c5;
-      font-size: 10px;
-      gap: 10px;
-    }
-
-    .preview-orb {
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      right: -18px;
-      top: 75px;
-      background: radial-gradient(circle at 35% 28%,#d1ffe5 0 3%,#76e6a8 4% 12%,#2c9b68 34%,#164b37 62%,#0a2019 75%);
-      box-shadow: 0 0 70px #42c98a55;
-    }
-
-    .project-info {
-      padding: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .project-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #c4b5fd;
-      background: #8b5cf61a;
-      border: 1px solid #8b5cf64d;
-      border-radius: 30px;
-      padding: 6px 11px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .project-status::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #a78bfa;
-    }
-
-    .project-info h3 {
-      font-size: 24px;
-      margin: 17px 0 9px;
-    }
-
-    .project-info p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 17px;
-    }
-
-    .project-meta span {
-      font-size: 10px;
-      color: #c5cada;
-      border: 1px solid #30364a;
-      border-radius: 7px;
-      padding: 5px 9px;
-    }
-
-    .project-info .btn {
-      margin-top: 22px;
-    }
-
-    .discord-preview {
-      background:
-        radial-gradient(ellipse at 75% 35%,#5b4aa866,transparent 45%),
-        linear-gradient(140deg,#17182b,#10111b);
-    }
-
-    .discord-preview .preview-orb {
-      background: radial-gradient(circle at 35% 28%,#e0d7ff 0 3%,#b5a2ff 4% 12%,#7967c8 34%,#39315f 62%,#1a1930 75%);
-      box-shadow: 0 0 70px #9b83ff55;
-    }
-
-    .discord-preview .preview-label {
-      border-color: #a78bfa66;
-      color: #d5caff;
-    }
-
-    .discord-preview .preview-title span {
-      color: #bba8ff;
-    }
-
-    .vortex-preview {
-      background:
-        radial-gradient(ellipse at 75% 35%,#c8ff5244,transparent 46%),
-        linear-gradient(140deg,#1b2418,#0b100d);
-    }
-
-    .vortex-preview .preview-orb {
-      background: radial-gradient(circle at 35% 28%,#f0ffd0 0 3%,#d7ff7c 4% 12%,#8abf37 34%,#405b20 62%,#18220e 75%);
-      box-shadow: 0 0 70px #c8ff5255;
-    }
-
-    .vortex-preview .preview-label {
-      border-color: #c8ff5266;
-      color: #e3ffad;
-    }
-
-    .vortex-preview .preview-title span {
-      color: #c8ff52;
-    }
-
-    /* ADVANTAGES */
-
-    .advantages {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .advantage {
-      padding: 23px;
-      border-left: 2px solid #8b5cf6;
-      background: rgba(255,255,255,.025);
-      border-radius: 0 13px 13px 0;
-    }
-
-    .advantage h3 {
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    .advantage p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* PROCESS */
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .step-number {
-      font-size: 32px;
-      font-weight: 900;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 14px;
-    }
-
-    /* CONTACT */
-
-    .contact-card {
-      position: relative;
-      overflow: hidden;
-      padding: 55px;
-      border-radius: 24px;
-      border: 1px solid rgba(167,139,250,.27);
-      background:
-        radial-gradient(ellipse at 90% 20%,rgba(108,80,220,.23),transparent 40%),
-        linear-gradient(135deg,#19172a,#11111d);
-    }
-
-    .contact-card h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      margin-bottom: 12px;
-    }
-
-    .contact-card p {
-      color: var(--muted);
-      max-width: 540px;
-      font-size: 14px;
-    }
-
-    .contact-card .btn {
-      margin-top: 25px;
-    }
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,.07);
-      padding: 28px 0;
-      margin-top: 65px;
-      color: #85849a;
-      font-size: 12px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .footer-logo {
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #b9a2ff;
-    }
-
-    /* ANIMATIONS */
-
-    .reveal {
-      animation: appear .8s ease both;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 850px) {
-      nav {
-        gap: 15px;
-      }
-
-      .hero-orb {
-        right: -130px;
-        opacity: .6;
-      }
-
-      .grid, .advantages, .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 680px) {
-      .wrap {
-        width: min(100% - 30px, 560px);
-      }
-
-      header {
-        height: 72px;
-      }
-
-      nav {
-        display: none;
-      }
-
-      .logo {
-        font-size: 23px;
-      }
-
-      .header-btn {
-        padding: 9px 12px;
-        font-size: 11px;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: 85px 0 90px;
-      }
-
-      h1 {
-        letter-spacing: -2.5px;
-      }
-
-      .hero-description {
-        font-size: 14px;
-      }
-
-      .hero-orb {
-        width: 250px;
-        height: 250px;
-        right: -130px;
-        top: 100px;
-      }
-
-      .hero-orb::after {
-        font-size: 180px;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      section {
-        padding: 55px 0;
-      }
-
-      .grid, .advantages, .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-card {
-        grid-template-columns: 1fr;
-      }
-
-      .project-preview {
-        min-height: 245px;
-      }
-
-      .project-info {
-        padding: 24px;
-      }
-
-      .contact-card {
-        padding: 30px 23px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090910">
+<meta name="description" content="PIXORA — цифровая студия. Сайты, дизайн, оформление и цифровые решения для игровых проектов и сообществ.">
+<title>PIXORA — Digital Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090910;
+  --panel:#11111d;
+  --panel2:#171725;
+  --purple:#a78bfa;
+  --blue:#719cff;
+  --text:#f7f5ff;
+  --muted:#a5a3b8;
+  --border:rgba(178,153,255,.15);
+  --gradient:linear-gradient(110deg,#a78bfa,#719cff);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-3;
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(119,70,235,.16),transparent 35%),
+    radial-gradient(ellipse at 90% 35%,rgba(49,104,220,.11),transparent 35%),
+    radial-gradient(ellipse at 50% 95%,rgba(119,70,235,.10),transparent 40%);
+}
+
+a{color:inherit}
+button{font:inherit}
+
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+
+/* BACKGROUND */
+
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.65;
+}
+
+.ambient{
+  position:fixed;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.12;
+  pointer-events:none;
+  z-index:-2;
+  animation:ambientMove 15s ease-in-out infinite alternate;
+}
+.ambient.one{background:#793cff;top:10%;left:-200px}
+.ambient.two{background:#316bff;right:-200px;bottom:5%;animation-delay:-7s}
+
+@keyframes ambientMove{
+  from{transform:translate(0,0)}
+  to{transform:translate(100px,-80px)}
+}
+
+/* HEADER */
+
+header{
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  position:relative;
+  z-index:20;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-decoration:none;
+  background:linear-gradient(110deg,#c4a8ff,#719cff,#c4a8ff);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:logoGlow 5s linear infinite;
+}
+
+@keyframes logoGlow{to{background-position:200% center}}
+
+nav{display:flex;align-items:center;gap:25px}
+nav a{
+  color:#b7b4c9;
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.2s;
+}
+nav a:hover{color:white}
+
+.header-btn{
+  text-decoration:none;
+  padding:10px 16px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:#d7caff;
+  font-size:12px;
+  font-weight:700;
+  transition:.25s;
+}
+.header-btn:hover{
+  background:rgba(139,92,246,.15);
+  border-color:var(--purple);
+  box-shadow:0 0 25px #8b5cf622;
+}
+
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#171525;
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* BUTTONS */
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  padding:15px 23px;
+  border-radius:12px;
+  background:var(--gradient);
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  box-shadow:0 8px 35px rgba(130,91,246,.22);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;
+  overflow:hidden;
+}
+.btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,#ffffff44,transparent);
+  transform:skewX(-20deg);
+  transition:left .6s;
+}
+.btn:hover::before{left:150%}
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 13px 40px rgba(130,91,246,.4);
+}
+.btn-secondary{
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:none;
+  color:#e4ddff;
+}
+.btn-secondary:hover{background:rgba(255,255,255,.09);box-shadow:none}
+
+/* HERO */
+
+.hero{
+  min-height:660px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding:95px 0 105px;
+}
+.hero-content{max-width:760px;position:relative;z-index:2}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 14px;
+  border:1px solid rgba(167,139,250,.25);
+  border-radius:30px;
+  background:rgba(139,92,246,.08);
+  color:#d1c1ff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.pill::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a78bfa;
+  box-shadow:0 0 12px #a78bfa;
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+
+h1{
+  font-size:clamp(44px,7.5vw,82px);
+  line-height:1.04;
+  letter-spacing:-4px;
+  margin:27px 0;
+  font-weight:900;
+}
+.gradient-text{
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-description{
+  max-width:620px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+
+.hero-orb{
+  position:absolute;
+  right:-30px;
+  top:95px;
+  width:380px;
+  height:380px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(141,96,255,.2),rgba(75,90,220,.07) 45%,transparent 70%);
+  animation:float 7s ease-in-out infinite;
+}
+.hero-orb::after{
+  content:"P";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-size:270px;
+  font-weight:900;
+  color:rgba(167,139,250,.10);
+  text-shadow:0 0 80px rgba(139,92,246,.25);
+}
+@keyframes float{50%{transform:translateY(-23px) rotate(5deg)}}
+
+/* TICKER */
+
+.ticker{
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.018);
+  padding:17px 0;
+}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+}
+.ticker span{
+  padding:0 30px;
+  color:#c2b5e9;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+.ticker span::after{content:"✦";margin-left:60px;color:#8b5cf6}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+
+section{padding:80px 0}
+.section-label{
+  color:var(--purple);
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:11px;
+}
+.section-title{
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.2;
+  letter-spacing:-1.5px;
+  margin-bottom:14px;
+}
+.section-intro{
+  color:var(--muted);
+  max-width:660px;
+  font-size:14px;
+  margin-bottom:34px;
+}
+
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:35px;
+  align-items:center;
+}
+.about-text p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.95;
+  margin-top:15px;
+}
+.about-visual{
+  min-height:300px;
+  border:1px solid var(--border);
+  border-radius:23px;
+  background:
+    radial-gradient(circle at 50% 50%,#8b5cf633,transparent 55%),
+    linear-gradient(140deg,#17152a,#10101b);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.about-visual::before,.about-visual::after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border:1px solid #a78bfa44;
+  border-radius:50%;
+  animation:orbit 12s linear infinite;
+}
+.about-visual::after{width:280px;height:280px;animation-direction:reverse}
+.about-symbol{
+  font-size:105px;
+  font-weight:900;
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 65px #8b5cf655;
+}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.card{
+  background:linear-gradient(145deg,rgba(25,24,42,.95),rgba(15,15,26,.95));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:26px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  position:relative;
+  overflow:hidden;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(167,139,250,.13),transparent 45%);
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.card:hover::after{opacity:1}
+.card:hover{
+  transform:translateY(-7px);
+  border-color:#a78bfa66;
+  box-shadow:0 15px 45px #0005,0 0 25px #8b5cf611;
+}
+.card h3{font-size:17px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:12px;line-height:1.85}
+.service-icon{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#8b5cf620;
+  border:1px solid #a78bfa33;
+  color:#c4b5fd;
+  font-size:23px;
+  margin-bottom:20px;
+}
+.price{color:#c4b5fd;font-size:14px;font-weight:800;margin-top:18px}
+.note{color:#85849a;font-size:11px;margin-top:20px}
+
+/* EXTRA SERVICES */
+
+.extra-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+.extra-item{
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:rgba(255,255,255,.025);
+  color:#d5d0e7;
+  font-size:12px;
+  transition:.25s;
+}
+.extra-item:hover{
+  background:#8b5cf618;
+  border-color:#a78bfa66;
+  transform:translateY(-3px);
+}
+.extra-item span{display:block;color:#a78bfa;font-size:19px;margin-bottom:9px}
+
+/* PORTFOLIO */
+
+.portfolio-card{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  overflow:hidden;
+  padding:0;
+  min-height:320px;
+  margin-bottom:20px;
+}
+.project-preview{
+  position:relative;
+  min-height:320px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 75% 40%,#236b4c 0,transparent 48%),linear-gradient(140deg,#10231d,#09110f);
+}
+.project-preview::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(#8df0c01a 1px,transparent 1px),linear-gradient(90deg,#8df0c01a 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:linear-gradient(90deg,transparent,#000);
+}
+.preview-top,.preview-bottom{position:relative;z-index:1}
+.preview-brand{font-weight:900;letter-spacing:2px;font-size:16px}
+.preview-brand span{color:#8df0c0}
+.preview-label{
+  display:inline-block;
+  margin-top:13px;
+  border:1px solid #8df0c066;
+  border-radius:30px;
+  padding:6px 11px;
+  color:#baf5d4;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.preview-title{
+  position:relative;
+  z-index:1;
+  font-size:clamp(30px,5vw,49px);
+  font-weight:900;
+  line-height:1.02;
+  letter-spacing:-2px;
+  max-width:330px;
+}
+.preview-title span{color:#8df0c0}
+.preview-bottom{
+  display:flex;
+  justify-content:space-between;
+  color:#b7d7c5;
+  font-size:10px;
+  gap:10px;
+}
+.preview-orb{
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  right:-18px;
+  top:75px;
+  background:radial-gradient(circle at 35% 28%,#d1ffe5 0 3%,#76e6a8 4% 12%,#2c9b68 34%,#164b37 62%,#0a2019 75%);
+  box-shadow:0 0 70px #42c98a55;
+  animation:float 7s ease-in-out infinite;
+}
+.project-info{
+  padding:34px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+}
+.project-status{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#c4b5fd;
+  background:#8b5cf61a;
+  border:1px solid #8b5cf64d;
+  border-radius:30px;
+  padding:6px 11px;
+  font-size:10px;
+  font-weight:800;
+}
+.project-status::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#a78bfa;
+}
+.project-info h3{font-size:23px;margin:17px 0 9px}
+.project-info p{color:var(--muted);font-size:12px;line-height:1.85}
+.project-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.project-meta span{
+  font-size:10px;
+  color:#c5cada;
+  border:1px solid #30364a;
+  border-radius:7px;
+  padding:5px 9px;
+}
+.project-info .btn{margin-top:22px}
+
+.discord-preview{
+  background:radial-gradient(ellipse at 75% 35%,#5b4aa866,transparent 45%),linear-gradient(140deg,#17182b,#10111b);
+}
+.discord-preview .preview-orb{
+  background:radial-gradient(circle at 35% 28%,#e0d7ff 0 3%,#b5a2ff 4% 12%,#7967c8 34%,#39315f 62%,#1a1930 75%);
+  box-shadow:0 0 70px #9b83ff55;
+}
+.discord-preview .preview-label{border-color:#a78bfa66;color:#d5caff}
+.discord-preview .preview-title span{color:#bba8ff}
+
+.vortex-preview{
+  background:radial-gradient(ellipse at 75% 35%,#c8ff5244,transparent 46%),linear-gradient(140deg,#1b2418,#0b100d);
+}
+.vortex-preview .preview-orb{
+  background:radial-gradient(circle at 35% 28%,#f0ffd0 0 3%,#d7ff7c 4% 12%,#8abf37 34%,#405b20 62%,#18220e 75%);
+  box-shadow:0 0 70px #c8ff5255;
+}
+.vortex-preview .preview-label{border-color:#c8ff5266;color:#e3ffad}
+.vortex-preview .preview-title span{color:#c8ff52}
+
+/* ADVANTAGES */
+
+.advantages{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.advantage{
+  padding:23px;
+  border-left:2px solid #8b5cf6;
+  background:rgba(255,255,255,.025);
+  border-radius:0 13px 13px 0;
+  transition:.25s;
+}
+.advantage:hover{background:#8b5cf614;transform:translateX(5px)}
+.advantage h3{font-size:14px;margin-bottom:6px}
+.advantage p{color:var(--muted);font-size:11px}
+
+/* PROCESS */
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.step-number{
+  font-size:33px;
+  font-weight:900;
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:14px;
+}
+
+/* FAQ */
+
+.faq-list{max-width:850px}
+.faq-item{
+  border-bottom:1px solid var(--border);
+}
+.faq-question{
+  width:100%;
+  background:none;
+  border:0;
+  color:#eeeaff;
+  padding:21px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+}
+.faq-question span:last-child{
+  color:#a78bfa;
+  font-size:22px;
+  transition:transform .25s;
+}
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s ease;
+}
+.faq-answer p{
+  color:var(--muted);
+  font-size:12px;
+  padding:0 30px 20px 0;
+}
+.faq-item.active .faq-answer{max-height:180px}
+.faq-item.active .faq-question span:last-child{transform:rotate(45deg)}
+
+/* CONTACT */
+
+.contact-card{
+  position:relative;
+  overflow:hidden;
+  padding:55px;
+  border-radius:24px;
+  border:1px solid rgba(167,139,250,.27);
+  background:radial-gradient(ellipse at 90% 20%,rgba(108,80,220,.23),transparent 40%),linear-gradient(135deg,#19172a,#11111d);
+}
+.contact-card::after{
+  content:"P";
+  position:absolute;
+  right:30px;
+  top:-90px;
+  font-size:300px;
+  font-weight:900;
+  color:#a78bfa09;
+  pointer-events:none;
+}
+.contact-card h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.contact-card p{color:var(--muted);max-width:540px;font-size:13px}
+.contact-card .btn{margin-top:25px;z-index:1}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:30px 0;
+  margin-top:65px;
+  color:#85849a;
+  font-size:11px;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.footer-logo{font-weight:900;letter-spacing:2px;color:#b9a2ff;font-size:17px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{color:#a5a3b8;text-decoration:none}
+.footer-links a:hover{color:white}
+
+/* SCROLL ANIMATION */
+
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .75s ease,transform .75s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.36s}
+
+/* BACK TO TOP */
+
+.to-top{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:#211b37;
+  border:1px solid #a78bfa55;
+  color:white;
+  text-decoration:none;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:.25s;
+  z-index:30;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:#7049d5}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  nav{gap:13px}
+  nav a{font-size:11px}
+  .hero-orb{right:-130px;opacity:.65}
+  .extra-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:680px){
+  .wrap{width:min(100% - 30px,560px)}
+  header{height:72px}
+  nav{
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:#11111d;
+    border:1px solid var(--border);
+    border-radius:0 0 15px 15px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+  }
+  nav.open{display:flex}
+  .menu-toggle{display:block}
+  .header-btn{display:none}
+  .logo{font-size:23px}
+  .hero{min-height:auto;padding:85px 0 90px}
+  h1{letter-spacing:-2.5px}
+  .hero-description{font-size:14px}
+  .hero-orb{width:250px;height:250px;right:-130px;top:100px}
+  .hero-orb::after{font-size:180px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+  section{padding:60px 0}
+  .grid,.advantages,.steps{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .about-visual{min-height:240px}
+  .portfolio-card{grid-template-columns:1fr}
+  .project-preview{min-height:245px}
+  .project-info{padding:24px}
+  .extra-grid{grid-template-columns:1fr 1fr}
+  .contact-card{padding:30px 23px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .ticker span{padding:0 18px;font-size:10px}
+}
+
+@media(max-width:380px){
+  .extra-grid{grid-template-columns:1fr}
+  h1{font-size:41px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="wrap">
 
-    <header>
-      <a class="logo" href="#home">PIXORA</a>
+<canvas id="particles"></canvas>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
 
-      <nav>
-        <a href="#services">Услуги</a>
-        <a href="#portfolio">Портфолио</a>
-        <a href="#advantages">Преимущества</a>
-        <a href="#process">Как работаем</a>
-      </nav>
+<div class="wrap">
 
-      <a class="header-btn" href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">
-        Заказать проект ↗
+<header>
+  <a class="logo" href="#home">PIXORA</a>
+
+  <nav id="nav">
+    <a href="#about">О студии</a>
+    <a href="#services">Услуги</a>
+    <a href="#portfolio">Портфолио</a>
+    <a href="#advantages">Преимущества</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <a class="header-btn" href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">
+    Оформить заказ ↗
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+  <div class="hero-orb"></div>
+
+  <div class="hero-content reveal">
+    <span class="pill">DIGITAL STUDIO · PIXORA</span>
+
+    <h1>
+      Создаём идеи.<br>
+      <span class="gradient-text">Воплощаем в цифре.</span>
+    </h1>
+
+    <p class="hero-description">
+      Современные сайты, графический дизайн и цифровое оформление
+      для игровых серверов, Discord-сообществ и онлайн-проектов.
+      Помогаем вашим идеям обрести собственный стиль.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">
+        Обсудить проект ↗
       </a>
-    </header>
+      <a class="btn btn-secondary" href="#portfolio">Изучить работы ↓</a>
+    </div>
+  </div>
+</div>
 
-    <main>
+<!-- TICKER -->
 
-      <!-- HERO -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>WEB DEVELOPMENT</span><span>GRAPHIC DESIGN</span><span>DIGITAL SOLUTIONS</span><span>COMMUNITY DESIGN</span><span>PIXORA STUDIO</span>
+    <span>WEB DEVELOPMENT</span><span>GRAPHIC DESIGN</span><span>DIGITAL SOLUTIONS</span><span>COMMUNITY DESIGN</span><span>PIXORA STUDIO</span>
+  </div>
+</div>
 
-      <div class="hero" id="home">
-        <div class="hero-orb"></div>
+<!-- ABOUT -->
 
-        <div class="hero-content reveal">
-          <span class="pill">DIGITAL STUDIO · PIXORA</span>
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">Кто мы</div>
+      <h2 class="section-title">Знакомьтесь,<br><span class="gradient-text">это PIXORA.</span></h2>
 
-          <h1>
-            Превращаем идеи<br>
-            в <span>цифровые проекты.</span>
-          </h1>
+      <p>
+        PIXORA — цифровая студия, которая помогает игровым проектам,
+        сообществам и небольшим онлайн-командам создавать современный
+        визуальный образ.
+      </p>
 
-          <p class="hero-description">
-            Создаём современные сайты, дизайн и оформление
-            для игровых серверов, Discord-сообществ и онлайн-проектов.
-            Помогаем вашим идеям выглядеть профессионально.
-          </p>
+      <p>
+        Мы объединяем дизайн, веб-разработку и оформление,
+        чтобы каждый проект выглядел целостно, узнаваемо и профессионально.
+      </p>
 
-          <div class="hero-actions">
-            <a class="btn" href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">
-              Оформить заказ ↗
-            </a>
+      <a class="btn btn-secondary" href="#services" style="margin-top:24px">Наши направления →</a>
+    </div>
 
-            <a class="btn btn-secondary" href="#portfolio">
-              Смотреть портфолио ↓
-            </a>
-          </div>
-        </div>
+    <div class="about-visual reveal delay-2">
+      <div class="about-symbol">P</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+  <div class="section-label reveal">Наши возможности</div>
+  <h2 class="section-title reveal">Что мы создаём</h2>
+  <p class="section-intro reveal">
+    От первого визуального концепта до готового цифрового продукта.
+    Выбирайте направление или расскажите нам о своей идее.
+  </p>
+
+  <div class="grid">
+    <article class="card reveal">
+      <div class="service-icon">⌘</div>
+      <h3>Разработка сайтов</h3>
+      <p>Лендинги, сайты-презентации, страницы игровых серверов и сообщества.</p>
+      <div class="price">от 1 000 ₽</div>
+    </article>
+
+    <article class="card reveal delay-1">
+      <div class="service-icon">✦</div>
+      <h3>Графический дизайн</h3>
+      <p>Аватары, баннеры, обложки, логотипы и фирменное оформление.</p>
+      <div class="price">от 300 ₽</div>
+    </article>
+
+    <article class="card reveal delay-2">
+      <div class="service-icon">◈</div>
+      <h3>Discord-сообщества</h3>
+      <p>Оформление серверов, структура каналов, роли и визуальная концепция.</p>
+      <div class="price">Цена по задаче</div>
+    </article>
+
+    <article class="card reveal">
+      <div class="service-icon">▣</div>
+      <h3>Оформление Telegram</h3>
+      <p>Визуальный стиль каналов, посты, рекламные материалы и оформление ботов.</p>
+      <div class="price">Цена по задаче</div>
+    </article>
+
+    <article class="card reveal delay-1">
+      <div class="service-icon">⚡</div>
+      <h3>Игровые проекты</h3>
+      <p>Сайты и оформление Minecraft-серверов, турниров и игровых сообществ.</p>
+      <div class="price">Цена по задаче</div>
+    </article>
+
+    <article class="card reveal delay-2">
+      <div class="service-icon">✧</div>
+      <h3>Индивидуальные решения</h3>
+      <p>Нестандартные цифровые задачи и идеи, которые требуют отдельного подхода.</p>
+      <div class="price">Обсудим задачу</div>
+    </article>
+  </div>
+
+  <p class="note">Цены ориентировочные. Итоговая стоимость согласуется до начала работы.</p>
+</section>
+
+<!-- EXTRA DIRECTIONS -->
+
+<section>
+  <div class="section-label reveal">Детали имеют значение</div>
+  <h2 class="section-title reveal">Работаем с разными форматами</h2>
+  <p class="section-intro reveal">Помогаем не только с большими проектами, но и с отдельными элементами оформления.</p>
+
+  <div class="extra-grid">
+    <div class="extra-item reveal"><span>✦</span>Логотипы и аватары</div>
+    <div class="extra-item reveal delay-1"><span>▣</span>Рекламные баннеры</div>
+    <div class="extra-item reveal delay-2"><span>⌘</span>Страницы сайтов</div>
+    <div class="extra-item reveal delay-3"><span>◈</span>Discord-оформление</div>
+    <div class="extra-item reveal"><span>⚡</span>Видео-концепты</div>
+    <div class="extra-item reveal delay-1"><span>✧</span>Посты и обложки</div>
+    <div class="extra-item reveal delay-2"><span>▤</span>Презентации проектов</div>
+    <div class="extra-item reveal delay-3"><span>◎</span>Фирменный стиль</div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+  <div class="section-label reveal">Избранные проекты</div>
+  <h2 class="section-title reveal">Портфолио PIXORA</h2>
+  <p class="section-intro reveal">
+    Здесь собраны демонстрационные проекты, показывающие разные
+    направления дизайна и веб-разработки.
+  </p>
+
+  <article class="card portfolio-card reveal">
+    <div class="project-preview">
+      <div class="preview-orb"></div>
+      <div class="preview-top">
+        <div class="preview-brand">FROST<span>VALE</span></div>
+        <span class="preview-label">MINECRAFT SERVER WEBSITE</span>
       </div>
+      <div class="preview-title">Твой мир.<br><span>Твои правила.</span></div>
+      <div class="preview-bottom"><span>JAVA EDITION</span><span>PIXORA WEB PROJECT</span></div>
+    </div>
 
-      <!-- SERVICES -->
+    <div class="project-info">
+      <span class="project-status">Демонстрационный проект</span>
+      <h3>FrostVale</h3>
+      <p>Концепт сайта Minecraft-сервера в тёмном игровом стиле с изумрудными акцентами. Описание, преимущества, подключение, правила и FAQ.</p>
+      <div class="project-meta"><span>Web Design</span><span>HTML / CSS</span><span>Responsive</span></div>
+      <a class="btn" href="https://andrey12343453.github.io/FrostVale-demo/" target="_blank" rel="noopener">Открыть проект ↗</a>
+    </div>
+  </article>
+  <p class="note">FrostVale — вымышленный демонстрационный проект, а не действующий игровой сервер.</p>
 
-      <section id="services">
-        <div class="section-label">Что мы делаем</div>
-        <h2 class="section-title">Наши услуги</h2>
-        <p class="section-intro">
-          Помогаем игровым проектам и сообществам создать
-          узнаваемый стиль и качественное цифровое присутствие.
-        </p>
-
-        <div class="grid">
-
-          <article class="card">
-            <div class="service-icon">⌘</div>
-            <h3>Разработка сайтов</h3>
-            <p>
-              Одностраничные сайты, страницы-презентации
-              и веб-решения для серверов и сообществ.
-            </p>
-            <div class="price">от 1 000 ₽</div>
-          </article>
-
-          <article class="card">
-            <div class="service-icon">✦</div>
-            <h3>Графический дизайн</h3>
-            <p>
-              Баннеры, аватары, обложки и визуальное
-              оформление вашего проекта.
-            </p>
-            <div class="price">от 300 ₽</div>
-          </article>
-
-          <article class="card">
-            <div class="service-icon">◈</div>
-            <h3>Оформление сообществ</h3>
-            <p>
-              Рекламные изображения, оформление постов
-              и визуальный стиль для социальных сетей.
-            </p>
-            <div class="price">от 300 ₽</div>
-          </article>
-
-        </div>
-
-        <p class="note">
-          Стоимость ориентировочная. Итоговая цена зависит от сложности
-          задачи и согласуется до начала работы.
-        </p>
-      </section>
-
-      <!-- PORTFOLIO -->
-
-      <section id="portfolio">
-        <div class="section-label">Наши проекты</div>
-        <h2 class="section-title">Работы PIXORA</h2>
-        <p class="section-intro">
-          Познакомьтесь с примерами дизайна и веб-разработки.
-          Демонстрационные проекты отмечены отдельно.
-        </p>
-
-        <!-- FROSTVALE -->
-
-        <article class="card portfolio-card">
-          <div class="project-preview">
-            <div class="preview-orb"></div>
-
-            <div class="preview-top">
-              <div class="preview-brand">FROST<span>VALE</span></div>
-              <span class="preview-label">MINECRAFT SERVER WEBSITE</span>
-            </div>
-
-            <div class="preview-title">
-              Твой мир.<br>
-              <span>Твои правила.</span>
-            </div>
-
-            <div class="preview-bottom">
-              <span>JAVA EDITION</span>
-              <span>PIXORA WEB PROJECT</span>
-            </div>
-          </div>
-
-          <div class="project-info">
-            <span class="project-status">Демонстрационный проект</span>
-            <h3>FrostVale</h3>
-
-            <p>
-              Концепт сайта Minecraft-сервера в тёмном игровом стиле
-              с изумрудными акцентами. Описание проекта, преимущества,
-              блок подключения, правила и FAQ.
-            </p>
-
-            <div class="project-meta">
-              <span>Web Design</span>
-              <span>HTML / CSS</span>
-              <span>Адаптивная версия</span>
-            </div>
-
-            <a class="btn" href="https://andrey12343453.github.io/FrostVale-demo/" target="_blank" rel="noopener">
-              Посмотреть демо ↗
-            </a>
-          </div>
-        </article>
-
-        <p class="note">
-          FrostVale — вымышленный демонстрационный проект для портфолио PIXORA,
-          а не действующий игровой сервер.
-        </p>
-
-        <!-- NEXORA -->
-
-        <article class="card portfolio-card">
-          <div class="project-preview discord-preview">
-            <div class="preview-orb"></div>
-
-            <div class="preview-top">
-              <div class="preview-brand">NEXORA</div>
-              <span class="preview-label">DISCORD COMMUNITY</span>
-            </div>
-
-            <div class="preview-title">
-              Найди своих.<br>
-              <span>Создавай вместе.</span>
-            </div>
-
-            <div class="preview-bottom">
-              <span>COMMUNITY · GAMING</span>
-              <span>PIXORA WEB PROJECT</span>
-            </div>
-          </div>
-
-          <div class="project-info">
-            <span class="project-status">Демонстрационный проект</span>
-            <h3>NEXORA — Discord Community</h3>
-
-            <p>
-              Концепт сайта Discord-сообщества с презентацией каналов,
-              ролей, голосовых комнат и событий. Тёмный интерфейс
-              с фиолетовыми и синими акцентами.
-            </p>
-
-            <div class="project-meta">
-              <span>Community Design</span>
-              <span>HTML / CSS</span>
-              <span>Адаптивная версия</span>
-            </div>
-
-            <a class="btn" href="https://andrey12343453.github.io/Pixora-studio/Discord-Community-demo/" target="_blank" rel="noopener">
-              Посмотреть демо ↗
-            </a>
-          </div>
-        </article>
-
-        <p class="note">
-          NEXORA — вымышленное демонстрационное сообщество,
-          а не действующий Discord-сервер.
-        </p>
-
-        <!-- VORTEX CUP -->
-
-        <article class="card portfolio-card">
-          <div class="project-preview vortex-preview">
-            <div class="preview-orb"></div>
-
-            <div class="preview-top">
-              <div class="preview-brand">VORTEX <span>CUP</span></div>
-              <span class="preview-label">ESPORTS TOURNAMENT</span>
-            </div>
-
-            <div class="preview-title">
-              Играй.<br>
-              <span>Побеждай.</span>
-            </div>
-
-            <div class="preview-bottom">
-              <span>TOURNAMENT · 5×5</span>
-              <span>PIXORA WEB PROJECT</span>
-            </div>
-          </div>
-
-          <div class="project-info">
-            <span class="project-status">Демонстрационный проект</span>
-            <h3>VORTEX CUP — Esports</h3>
-
-            <p>
-              Концепт сайта киберспортивного турнира:
-              формат соревнования, этапы, турнирная сетка
-              и призовые места. Контрастный спортивный стиль
-              с лаймовыми акцентами.
-            </p>
-
-            <div class="project-meta">
-              <span>Esports Design</span>
-              <span>HTML / CSS</span>
-              <span>Адаптивная версия</span>
-            </div>
-
-            <a class="btn" href="https://andrey12343453.github.io/Pixora-studio/Vortex-Cup-demo/" target="_blank" rel="noopener">
-              Посмотреть демо ↗
-            </a>
-          </div>
-        </article>
-
-        <p class="note">
-          VORTEX CUP — вымышленный турнирный концепт для портфолио PIXORA.
-          Команды, результаты и призовой фонд указаны только для демонстрации.
-        </p>
-      </section>
-
-      <!-- ADVANTAGES -->
-
-      <section id="advantages">
-        <div class="section-label">Почему PIXORA</div>
-        <h2 class="section-title">Больше, чем просто дизайн</h2>
-        <p class="section-intro">
-          Стараемся сделать каждый проект понятным, аккуратным
-          и подходящим именно под вашу задачу.
-        </p>
-
-        <div class="advantages">
-
-          <article class="advantage">
-            <h3>✦ Индивидуальный подход</h3>
-            <p>Учитываем особенности проекта и ваши пожелания.</p>
-          </article>
-
-          <article class="advantage">
-            <h3>⌘ Современный дизайн</h3>
-            <p>Продуманный внешний вид и удобная структура.</p>
-          </article>
-
-          <article class="advantage">
-            <h3>◈ Прозрачная стоимость</h3>
-            <p>Согласуем бюджет и объём работы заранее.</p>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- PROCESS -->
-
-      <section id="process">
-        <div class="section-label">Простой процесс</div>
-        <h2 class="section-title">Как мы работаем</h2>
-        <p class="section-intro">
-          От первой идеи до готового результата — всё поэтапно.
-        </p>
-
-        <div class="steps">
-
-          <article class="card">
-            <div class="step-number">01</div>
-            <h3>Обсуждаем задачу</h3>
-            <p>
-              Вы рассказываете, что нужно сделать,
-              какой результат ожидаете и какой у вас бюджет.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="step-number">02</div>
-            <h3>Согласуем детали</h3>
-            <p>
-              Уточняем сроки, объём работы и стоимость
-              до начала выполнения проекта.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="step-number">03</div>
-            <h3>Передаём результат</h3>
-            <p>
-              Показываем готовую работу и согласуем
-              необходимые правки.
-            </p>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-
-      <section id="contact">
-        <div class="contact-card">
-          <div class="section-label">Начнём сотрудничество?</div>
-
-          <h2>Есть идея для проекта?</h2>
-
-          <p>
-            Расскажите нам о своей задумке.
-            Создайте заявку в Telegram-боте PIXORA,
-            и мы обсудим детали вашего проекта.
-          </p>
-
-          <a class="btn" href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">
-            Оформить заявку в PIXORA ↗
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <div>
-          <div class="footer-logo">PIXORA</div>
-          <div>Цифровая студия · Сайты · Дизайн</div>
-        </div>
-
-        <div>© 2026 PIXORA. Все права защищены.</div>
-
-        <a href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener" style="color:#b9a2ff;text-decoration:none">
-          Telegram ↗
-        </a>
+  <article class="card portfolio-card reveal">
+    <div class="project-preview discord-preview">
+      <div class="preview-orb"></div>
+      <div class="preview-top">
+        <div class="preview-brand">NEXORA</div>
+        <span class="preview-label">DISCORD COMMUNITY</span>
       </div>
-    </footer>
+      <div class="preview-title">Найди своих.<br><span>Создавай вместе.</span></div>
+      <div class="preview-bottom"><span>COMMUNITY · GAMING</span><span>PIXORA WEB PROJECT</span></div>
+    </div>
+
+    <div class="project-info">
+      <span class="project-status">Демонстрационный проект</span>
+      <h3>NEXORA — Discord</h3>
+      <p>Концепт сайта сообщества с презентацией каналов, ролей, голосовых комнат и событий. Тёмный интерфейс с фиолетовыми акцентами.</p>
+      <div class="project-meta"><span>Community Design</span><span>HTML / CSS</span><span>Responsive</span></div>
+      <a class="btn" href="https://andrey12343453.github.io/Pixora-studio/Discord-Community-demo/" target="_blank" rel="noopener">Открыть проект ↗</a>
+    </div>
+  </article>
+  <p class="note">NEXORA — вымышленное демонстрационное сообщество, а не действующий Discord-сервер.</p>
+
+  <article class="card portfolio-card reveal">
+    <div class="project-preview vortex-preview">
+      <div class="preview-orb"></div>
+      <div class="preview-top">
+        <div class="preview-brand">VORTEX <span>CUP</span></div>
+        <span class="preview-label">ESPORTS TOURNAMENT</span>
+      </div>
+      <div class="preview-title">Играй.<br><span>Побеждай.</span></div>
+      <div class="preview-bottom"><span>TOURNAMENT · 5×5</span><span>PIXORA WEB PROJECT</span></div>
+    </div>
+
+    <div class="project-info">
+      <span class="project-status">Демонстрационный проект</span>
+      <h3>VORTEX CUP</h3>
+      <p>Концепт сайта киберспортивного турнира: этапы, турнирная сетка и призовые места. Контрастный спортивный стиль с лаймовыми акцентами.</p>
+      <div class="project-meta"><span>Esports Design</span><span>HTML / CSS</span><span>Responsive</span></div>
+      <a class="btn" href="https://andrey12343453.github.io/Pixora-studio/Vortex-Cup-demo/" target="_blank" rel="noopener">Открыть проект ↗</a>
+    </div>
+  </article>
+  <p class="note">VORTEX CUP — вымышленный турнирный концепт для портфолио PIXORA.</p>
+</section>
+
+<!-- ADVANTAGES -->
+
+<section id="advantages">
+  <div class="section-label reveal">Наш подход</div>
+  <h2 class="section-title reveal">Почему выбирают PIXORA</h2>
+  <p class="section-intro reveal">Для нас важны не только внешний вид, но и понятный процесс работы.</p>
+
+  <div class="advantages">
+    <article class="advantage reveal">
+      <h3>✦ Индивидуальный подход</h3>
+      <p>Учитываем особенности проекта и пожелания заказчика.</p>
+    </article>
+    <article class="advantage reveal delay-1">
+      <h3>⌘ Современный дизайн</h3>
+      <p>Стремимся к аккуратному, актуальному и удобному оформлению.</p>
+    </article>
+    <article class="advantage reveal delay-2">
+      <h3>◈ Понятные условия</h3>
+      <p>Обсуждаем объём работы, бюджет и сроки заранее.</p>
+    </article>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+  <div class="section-label reveal">От идеи до результата</div>
+  <h2 class="section-title reveal">Как мы работаем</h2>
+  <p class="section-intro reveal">Простой и понятный процесс на каждом этапе.</p>
+
+  <div class="steps">
+    <article class="card reveal">
+      <div class="step-number">01</div>
+      <h3>Заявка</h3>
+      <p>Вы рассказываете о задаче, желаемом результате и бюджете через Telegram-бота.</p>
+    </article>
+    <article class="card reveal delay-1">
+      <div class="step-number">02</div>
+      <h3>Обсуждение</h3>
+      <p>Уточняем детали, согласуем стоимость, сроки и объём работы.</p>
+    </article>
+    <article class="card reveal delay-2">
+      <div class="step-number">03</div>
+      <h3>Результат</h3>
+      <p>Выполняем проект, показываем результат и обсуждаем необходимые правки.</p>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+  <div class="section-label reveal">Есть вопросы?</div>
+  <h2 class="section-title reveal">Часто задаваемые вопросы</h2>
+  <p class="section-intro reveal">Ответы на основные вопросы о работе с PIXORA.</p>
+
+  <div class="faq-list reveal">
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>Как заказать услугу?</span><span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Нажмите кнопку оформления заказа. Telegram-бот поможет выбрать категорию, описать задачу и указать бюджет.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>Сколько стоит разработка?</span><span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Стоимость зависит от сложности и объёма задачи. Ориентировочные цены указаны в разделе услуг. Итоговую сумму согласуем заранее.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>Можно ли заказать индивидуальный проект?</span><span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Да. Опишите свою идею в заявке, даже если нужной услуги нет в списке. Мы рассмотрим задачу и обсудим возможности.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>Как узнать статус своего заказа?</span><span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Статус и переписка по заявке доступны в PIXORA Mini App. Уведомления также могут приходить через Telegram.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>Можно ли обсудить детали до заказа?</span><span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Конечно. Создайте заявку с кратким описанием идеи, и мы сможем уточнить детали до начала работы.</p>
+      </div>
+    </div>
 
   </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="contact-card reveal">
+    <div class="section-label">Готовы начать?</div>
+    <h2>Ваша идея заслуживает<br><span class="gradient-text">крутого воплощения.</span></h2>
+    <p>
+      Расскажите нам о своей задумке.
+      Создайте заявку в Telegram-боте PIXORA,
+      чтобы обсудить детали будущего проекта.
+    </p>
+    <a class="btn" href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">
+      Создать заявку ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">PIXORA</div>
+      <div>Digital Studio · Сайты · Дизайн</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#about">О студии</a>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="https://t.me/PixoraOrdersBot" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+
+    <div>© 2026 PIXORA</div>
+  </div>
+</footer>
+
+</div>
+
+<a href="#home" class="to-top" id="toTop" aria-label="Наверх">↑</a>
+
+<script>
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+  const opened = nav.classList.toggle("open");
+  menuToggle.textContent = opened ? "×" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(opened));
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* SCROLL REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+/* FAQ */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.closest(".faq-item");
+    const isActive = item.classList.contains("active");
+
+    document.querySelectorAll(".faq-item").forEach(other => {
+      other.classList.remove("active");
+      other.querySelector(".faq-question").setAttribute("aria-expanded","false");
+    });
+
+    if (!isActive) {
+      item.classList.add("active");
+      button.setAttribute("aria-expanded","true");
+    }
+  });
+});
+
+/* CARD LIGHT EFFECT */
+
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("pointermove", event => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  });
+});
+
+/* BACK TO TOP */
+
+const toTop = document.getElementById("toTop");
+
+window.addEventListener("scroll", () => {
+  toTop.classList.toggle("show", window.scrollY > 500);
+}, {passive:true});
+
+/* PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width = 0;
+let height = 0;
+let animationFrame;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+
+  const count = Math.min(65, Math.floor(width / 19));
+  particles = Array.from({length:count}, () => ({
+    x:Math.random()*width,
+    y:Math.random()*height,
+    size:Math.random()*1.7+.5,
+    speed:Math.random()*.25+.08,
+    opacity:Math.random()*.45+.12
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0,0,width,height);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if (p.y < -5) {
+      p.y = height + 5;
+      p.x = Math.random()*width;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle = `rgba(174,145,255,${p.opacity})`;
+    ctx.fill();
+  });
+
+  animationFrame = requestAnimationFrame(drawParticles);
+}
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reducedMotion) {
+  resizeCanvas();
+  drawParticles();
+  window.addEventListener("resize", resizeCanvas);
+}
+</script>
+
 </body>
 </html>
